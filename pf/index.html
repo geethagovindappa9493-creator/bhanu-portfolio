@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bhanuprasad S – Design Portfolio</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f7f9;--card:#fff;--ink:#14181f;--mute:#5d6675;--line:#e1e5ea;--acc:#0b5fff;--acc2:#e8f0ff;--ok:#0c8a5b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1318;--card:#171c23;--ink:#eef1f5;--mute:#98a2b3;--line:#2a313b;--acc:#6ea0ff;--acc2:#1b2740;--ok:#3ecf9b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1318;--card:#171c23;--ink:#eef1f5;--mute:#98a2b3;--line:#2a313b;--acc:#6ea0ff;--acc2:#1b2740;--ok:#3ecf9b}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 56px}
+header{padding:44px 0 28px;display:flex;gap:24px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
+h1{font-size:34px;line-height:1.15;margin:0 0 4px;letter-spacing:-.02em}
+.role{color:var(--acc);font-weight:600;font-size:17px;margin:0 0 12px}
+.about{color:var(--mute);max-width:640px;margin:0}
+.contact{display:grid;gap:6px;font-size:14px;min-width:240px}
+.contact a,.contact span{color:var(--ink);text-decoration:none;display:flex;gap:8px;align-items:center}
+.contact b{color:var(--mute);font-weight:500;width:62px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0 18px}
+h2{font-size:20px;margin:36px 0 0;letter-spacing:-.01em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;cursor:pointer}
+.tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;font-size:14px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;font-size:14px}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.d{color:#c62828}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:4/3;background:var(--acc2);display:flex;align-items:center;justify-content:center;color:var(--acc);font-weight:700;font-size:22px;cursor:pointer;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.cb{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{margin:0;font-size:16px}
+.cb p{margin:0;color:var(--mute);font-size:14px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--acc2);color:var(--acc);font-weight:600}
+.row{display:flex;gap:8px;margin-top:6px}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:36px;text-align:center;color:var(--mute)}
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+.sk div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.sk b{display:block;margin-bottom:4px}
+.sk span{color:var(--mute);font-size:14px}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:0;width:min(920px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(10,14,20,.6)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.dh h3{margin:0;font-size:17px}
+.db{padding:18px;overflow:auto;max-height:76vh}
+#view{height:min(62vh,560px);background:var(--acc2);border-radius:10px;overflow:hidden;position:relative}
+#view img,#view iframe{width:100%;height:100%;border:0;object-fit:contain;background:#fff}
+#view canvas{display:block;width:100%;height:100%}
+.note{padding:28px;text-align:center;color:var(--mute)}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+textarea{min-height:84px;resize:vertical}
+.hint{font-size:12px;color:var(--mute);margin-top:4px}
+.err{color:#c62828;font-size:13px;margin-top:8px}
+footer{margin-top:44px;color:var(--mute);font-size:13px;text-align:center}
+@media (max-width:600px){h1{font-size:27px}}
+:root{color-scheme:light;--bg:#f3f6fb;--acc:#0b5fff;--acc2:#e9f1ff;--line:#dfe5ee}
+body{background:linear-gradient(180deg,#e8f0fd 0,#f3f6fb 360px) no-repeat,var(--bg)}
+header{margin-top:20px;padding:36px 32px;border-radius:18px;background:linear-gradient(135deg,#0a2a5e 0%,#0b5fff 100%);color:#fff;box-shadow:0 12px 32px rgba(11,95,255,.22)}
+header h1{color:#fff}header .role{color:#bcd3ff}header .about{color:#e3ecff}
+header .contact a,header .contact span{color:#fff}header .contact b{color:#a9c4f5}
+header .btn.p{background:#fff;color:#0b5fff;border-color:#fff;font-weight:600;justify-content:center}
+h2{display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--acc)}
+.card{box-shadow:0 2px 10px rgba(20,40,80,.06);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(20,40,80,.14)}
+.thumb{background:linear-gradient(135deg,#eaf1ff,#f8fafd);color:#0b5fff}
+.sk div{border-left:4px solid var(--acc);box-shadow:0 2px 8px rgba(20,40,80,.05)}
+.tab{font-weight:500}
+#view{background:radial-gradient(circle at 50% 35%,#ffffff 0%,#e4eaf3 100%);border:1px solid var(--line)}
+#view img,#view iframe{background:#fff}
+:root{--ink:#0b1b33;--acc:#0b5fff;--hot:#ff7a1a}
+body{counter-reset:s}
+#works,#skillsH,#extra{scroll-margin-top:84px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:9px 14px;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 16px rgba(11,27,51,.07)}
+.nav b{background:var(--ink);color:#fff;border-radius:8px;padding:5px 10px;letter-spacing:.08em;font-size:13px}
+.nav button{border:0;background:none;color:var(--ink);font-weight:600;padding:6px 12px;border-radius:8px;font-size:14px}
+.nav button:hover{background:var(--acc2);color:var(--acc)}
+header{position:relative;overflow:hidden;margin-top:14px;padding:44px 36px 36px;border-radius:20px;color:#fff;background-color:#071a3a;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(135deg,#071a3a 0%,#0b3a8c 60%,#0b5fff 100%);background-size:28px 28px,28px 28px,100% 100%;box-shadow:0 16px 40px rgba(11,95,255,.25)}
+header::after{content:"";position:absolute;right:-70px;top:-70px;width:280px;height:280px;border:1px dashed rgba(255,255,255,.35);border-radius:50%;box-shadow:0 0 0 46px rgba(255,255,255,.04);pointer-events:none}
+header>*{position:relative;z-index:1}
+h1{font-size:42px;letter-spacing:-.03em}
+header .role{font-size:18px;color:#ffb677;font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chips span{border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:4px 11px;font-size:12px;font-weight:700;letter-spacing:.06em;background:rgba(255,255,255,.08)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.stats div{min-width:104px;padding:9px 16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:10px}
+.stats b{display:block;font-size:24px;line-height:1.1}
+.stats span{font-size:12px;color:#c4d8ff}
+header .contact{padding:18px 20px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;backdrop-filter:blur(6px)}
+h2{margin-top:44px;font-size:22px}
+h2::before{content:"0" counter(s);counter-increment:s;width:auto;height:auto;background:none;color:var(--acc);font:700 13px/1 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--acc);border-radius:5px;padding:5px 7px}
+.card{border-radius:14px}
+.card::before{content:"";height:3px;background:linear-gradient(90deg,var(--acc),var(--hot))}
+.thumb{background-color:#f5f8fd;background-image:linear-gradient(rgba(11,95,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(11,95,255,.08) 1px,transparent 1px);background-size:18px 18px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.tag:nth-child(2){background:#e5f7ee;color:#0c7a52}
+.tag:nth-child(3){background:#fff0e3;color:#b85300}
+.tab.on{background:var(--ink);border-color:var(--ink)}
+.sk div{border-radius:12px}
+.ch{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.ch i{font-style:normal;font-size:13px;background:var(--acc2);color:#0a3a8a;border-radius:6px;padding:3px 10px}
+#extra .sk{grid-template-columns:1fr;gap:10px}
+#extra .sk div{display:grid;grid-template-columns:minmax(150px,280px) 1fr;gap:6px 18px;align-items:baseline}
+#extra .sk b{margin:0;color:var(--ink)}
+@media (max-width:600px){#extra .sk div{grid-template-columns:1fr}h1{font-size:30px}header{padding:32px 22px}}
+.dh{background:var(--ink);color:#fff}
+.dh .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+dialog{overflow:hidden}
+footer{text-align:left;margin-top:52px}
+.tb{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:2px solid var(--ink);background:var(--card)}
+.tb div{padding:9px 14px;border-right:1px solid var(--ink)}
+.tb div:last-child{border-right:0}
+.tb span{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tb b{font-size:14px;color:var(--ink)}
+body{color:#0b1b33}
+h1,h2,h3{color:#0b1b33!important}
+.sk b,.cb h3,.tb b,#extra .sk b{color:#0b1b33!important}
+.about,.cb p,.sk span,.hint,label,.tb span,.empty{color:#34425a!important}
+header{background-color:#fff;background-image:linear-gradient(rgba(11,95,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(11,95,255,.09) 1px,transparent 1px),linear-gradient(135deg,#ffffff 0%,#e8f1ff 100%);background-size:28px 28px,28px 28px,100% 100%;color:#0b1b33;border:1px solid #cbd8ee;border-left:8px solid #0b5fff;box-shadow:0 10px 30px rgba(11,27,51,.10)}
+header::after{border-color:rgba(11,95,255,.35);box-shadow:0 0 0 46px rgba(11,95,255,.05)}
+header h1{color:#0b1b33!important}
+header .role{color:#c25a00!important}
+header .about{color:#34425a!important}
+.chips span{border-color:#0b1b33;color:#0b1b33;background:#fff}
+.stats div{background:#fff;border:1px solid #cbd8ee}
+.stats b{color:#0b1b33}
+.stats span{color:#34425a!important}
+header .contact{background:#fff;border:1px solid #cbd8ee;backdrop-filter:none}
+header .contact a,header .contact span{color:#0b1b33!important}
+header .contact b{color:#0b5fff!important}
+header .btn.p{background:#0b5fff;color:#fff!important;border-color:#0b5fff}
+.dh h3{color:#fff!important}
+.tab{color:#0b1b33}
+.tab.on{color:#fff}
+h2::before{color:#0b5fff}
+html{background:#eef3fb}
+body{font-size:16px;background:#eef3fb}
+header{display:grid!important;grid-template-columns:minmax(0,1fr) 310px;gap:36px;align-items:center;padding:52px 44px}
+header::after{display:none}
+h1{font-size:50px;line-height:1.08}
+header .role{font-size:21px;margin-bottom:14px}
+.about{font-size:16.5px;line-height:1.7;max-width:none}
+header .contact{min-width:0;width:100%;gap:12px;font-size:15px;padding:22px 24px;box-shadow:0 6px 20px rgba(11,27,51,.08)}
+@media (max-width:860px){header{grid-template-columns:minmax(0,1fr)!important;padding:32px 22px;gap:22px}h1{font-size:34px}}
+h2{font-size:26px;margin-top:56px;margin-bottom:14px}
+.bar h2{margin:0}
+.nav{padding:11px 18px}
+.empty{background:#fff;border:2px dashed #9db4d9;padding:56px 24px;font-size:16px;color:#34425a!important}
+.card{background:#fff;border:1px solid #cbd8ee}
+.cb{padding:18px;gap:8px}
+.cb h3{font-size:18px}
+.cb p{font-size:15px;line-height:1.55}
+.cb .btn:not(.d){background:#0b5fff;color:#fff;border-color:#0b5fff;font-weight:600}
+.sk div{background:#fff;border:1px solid #cbd8ee;border-left:5px solid #0b5fff;padding:18px 20px}
+.sk b{font-size:16px;margin-bottom:8px}
+.ch i{font-size:14px;background:#e6efff;color:#0a2f73;font-weight:500}
+#extra .sk div{font-size:15px}
+.tb{margin-top:12px}
+header .contact a,header .contact span{display:block;overflow-wrap:anywhere;word-break:break-word;font-size:15px}
+header .contact b{display:block;width:auto;margin-bottom:1px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+header .contact{min-width:0}
+header>div{min-width:0}
+header{grid-template-columns:minmax(0,1fr) 350px!important}
+header .contact{padding:22px 20px}
+header .contact a,header .contact span{font-size:14px;overflow-wrap:normal;word-break:normal}
+@media (max-width:860px){header{grid-template-columns:minmax(0,1fr)!important}header .contact a{overflow-wrap:anywhere;font-size:14px}}
+</style>
+<style id="gr">
+:root{--acc:#0a8f4e;--acc2:#e3f6ec;--hot:#d62828;--ink:#0b0f0c}
+html,body{background:#f6faf7}
+body{background:#f6faf7}
+.nav b{background:#0b0f0c}
+.nav button:hover{background:#e3f6ec;color:#0a6b3a}
+header{background-image:linear-gradient(rgba(10,143,78,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(10,143,78,.09) 1px,transparent 1px),linear-gradient(135deg,#ffffff 0%,#e8f7ee 100%);border-color:#c6e3d1;border-left-color:#0a8f4e;box-shadow:0 10px 30px rgba(11,15,12,.10)}
+header .role{color:#c21f1f!important}
+header .contact b{color:#0a8f4e!important}
+header .btn.p{background:#0a8f4e;border-color:#0a8f4e}
+header .contact,.stats div{border-color:#c6e3d1}
+.chips span{border-color:#0b0f0c}
+h2::before{color:#0a8f4e;border-color:#0a8f4e}
+.thumb{background-image:linear-gradient(rgba(10,143,78,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(10,143,78,.09) 1px,transparent 1px);color:#0a8f4e}
+.tag{background:#e3f6ec;color:#0a6b3a}
+.tag:nth-child(2){background:#eeeeee;color:#0b0f0c}
+.tag:nth-child(3){background:#fde8e8;color:#b91c1c}
+.ch i{background:#e3f6ec;color:#0a4d2a}
+.sk div{border-color:#c6e3d1;border-left:5px solid #0a8f4e}
+.card{border-color:#c6e3d1}
+.card::before{background:linear-gradient(90deg,#0a8f4e,#d62828)}
+.btn.p,.cb .btn:not(.d){background:#0a8f4e;border-color:#0a8f4e;color:#fff}
+.tab.on{background:#0b0f0c}
+.dh{background:#0b0f0c}
+.empty{border-color:#9fcdb0}
+h1,h2,h3,header h1,.sk b,.cb h3,.tb b,#extra .sk b,.stats b{color:#0b0f0c!important}
+.thumb{background-color:#f3faf5}
+.about,.cb p,.sk span,header .about,.stats span{color:#38443c!important}
+.chips span,.tab{color:#0b0f0c}
+.tab.on{color:#fff}
+header .contact a,header .contact span{color:#0b0f0c!important}
+</style>
+<style id="dk">
+:root{color-scheme:dark}
+html,body{background:#0b1220!important;color:#f1f5fb!important}
+h1,h2,h3{color:#f4f7fc!important}
+.sk b,.cb h3,.tb b,#extra .sk b{color:#f4f7fc!important}
+.about,.cb p,.sk span,.hint,label,.tb span,.empty{color:#b9c6dc!important}
+.nav{background:rgba(16,24,42,.95);border-color:#2a3a5c;box-shadow:0 4px 18px rgba(0,0,0,.4)}
+.nav b{background:#4d8dff;color:#06101f}
+.nav button{color:#e6edf8}
+.nav button:hover{background:#1d2b4a;color:#8db8ff}
+#themeBtn{border:1px solid #4d6fa8!important}
+header{background-color:#0f1930;background-image:linear-gradient(rgba(120,160,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.10) 1px,transparent 1px),linear-gradient(135deg,#0f1930 0%,#14264d 100%);border:1px solid #2a3a5c;border-left:8px solid #4d8dff;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+header h1{color:#fff!important}
+header .role{color:#ffb86b!important}
+header .about{color:#c9d5ea!important}
+.chips span{border-color:#6f8fc9;color:#eaf1ff;background:#16233f}
+.stats div{background:#16233f;border:1px solid #2a3a5c}
+.stats b{color:#fff}
+.stats span{color:#b9c6dc!important}
+header .contact{background:#16233f;border:1px solid #2a3a5c}
+header .contact a,header .contact span{color:#f1f5fb!important}
+header .contact b{color:#8db8ff!important}
+header .btn.p{background:#4d8dff;color:#06101f!important;border-color:#4d8dff}
+h2::before{color:#8db8ff;border-color:#4d8dff}
+.tab{background:#16233f;color:#e6edf8;border-color:#3a4f7a}
+.tab.on{background:#4d8dff;color:#06101f;border-color:#4d8dff;font-weight:700}
+.btn{background:#16233f;color:#f1f5fb;border-color:#3a4f7a}
+.btn.p{background:#4d8dff;color:#06101f;border-color:#4d8dff;font-weight:700}
+.btn.d{color:#ff9a9a;border-color:#7a4545}
+.card{background:#121a2b;border-color:#2a3a5c;box-shadow:none}
+.card:hover{box-shadow:0 10px 26px rgba(0,0,0,.55)}
+.thumb{background-color:#0f1930;background-image:linear-gradient(rgba(120,160,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.12) 1px,transparent 1px);color:#8db8ff}
+.tag{background:#1d3563;color:#b4d0ff}
+.tag:nth-child(2){background:#12392f;color:#6fe3b4}
+.tag:nth-child(3){background:#43290f;color:#ffbd7a}
+.cb .btn:not(.d){background:#4d8dff;color:#06101f;border-color:#4d8dff}
+.sk div{background:#121a2b;border:1px solid #2a3a5c;border-left:5px solid #4d8dff;box-shadow:none}
+.ch i{background:#1d3563;color:#d9e7ff}
+.empty{background:#121a2b;border-color:#3a4f7a}
+.tb{border-color:#6f8fc9;background:#121a2b}
+.tb div{border-right-color:#3a4f7a}
+dialog{background:#121a2b;color:#f1f5fb;border-color:#2a3a5c}
+.dh{background:#0a1020}
+input,select,textarea{background:#0b1220;color:#f1f5fb;border:1px solid #4d6fa8}
+select option{background:#0b1220;color:#f1f5fb}
+.note{color:#34425a}
+html,body{background:#050706!important}
+.about,.cb p,.sk span,.hint,label,.tb span,.empty,.stats span{color:#cfd8d2!important}
+.nav{background:rgba(10,12,10,.95);border-color:#1f3a28}
+.nav b{background:#22c55e;color:#04120a}
+.nav button:hover{background:#12261a;color:#4ade80}
+#themeBtn{border:1px solid #22c55e!important}
+header{background-color:#0a0f0b;background-image:linear-gradient(rgba(34,197,94,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(34,197,94,.10) 1px,transparent 1px),linear-gradient(135deg,#050706 0%,#0c1a11 100%);border:1px solid #1f3a28;border-left:8px solid #22c55e}
+header .role{color:#ff6b6b!important}
+header .about{color:#e5ece7!important}
+.chips span{border-color:#22c55e;color:#fff;background:#0c1a11}
+.stats div,header .contact{background:#0c1a11;border-color:#1f3a28}
+header .contact b{color:#4ade80!important}
+header .btn.p{background:#22c55e;color:#04120a!important;border-color:#22c55e}
+h2::before{color:#4ade80;border-color:#22c55e}
+.tab{background:#0c1a11;border-color:#2c5a3a;color:#fff}
+.tab.on{background:#22c55e;color:#04120a;border-color:#22c55e}
+.btn{background:#0c1a11;border-color:#2c5a3a;color:#fff}
+.btn.p,.cb .btn:not(.d){background:#22c55e;color:#04120a;border-color:#22c55e}
+.btn.d{color:#ff7b7b;border-color:#7a2b2b}
+.card{background:#0a0f0b;border-color:#1f3a28}
+.card::before{background:linear-gradient(90deg,#22c55e,#ef4444)}
+.thumb{background-color:#070b08;background-image:linear-gradient(rgba(34,197,94,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(34,197,94,.12) 1px,transparent 1px);color:#4ade80}
+.tag{background:#12361f;color:#86efac}
+.tag:nth-child(2){background:#202020;color:#ffffff}
+.tag:nth-child(3){background:#3b1212;color:#ff9a9a}
+.sk div{background:#0a0f0b;border-color:#1f3a28;border-left:5px solid #22c55e}
+.ch i{background:#12361f;color:#d1fae5}
+.empty{background:#0a0f0b;border-color:#2c5a3a}
+.tb{border-color:#22c55e;background:#0a0f0b}
+.tb div{border-right-color:#1f3a28}
+dialog{background:#0a0f0b;border-color:#1f3a28}
+.dh{background:#000;border-bottom:1px solid #22c55e}
+input,select,textarea{background:#050706;border:1px solid #2c5a3a}
+select option{background:#050706;color:#fff}
+.stats b{color:#fff!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="nav"><b>BS</b><div><button data-s="works">Works</button><button data-s="skillsH">Skills</button><button data-s="extra">Experience</button><button id="themeBtn">☀ Light mode</button></div></nav>
+<header>
+ <div><h1 id="pName"></h1><p class="role" id="pTitle"></p><p class="about" id="pAbout"></p><div class="chips" id="pChips"><span>CATIA V5</span><span>SOLIDWORKS</span><span>AUTOCAD</span><span>GD&amp;T · ASME</span></div><div class="stats" id="pStats"></div></div>
+ <div class="contact" id="pContact"></div>
+</header>
+
+<div class="bar" id="works">
+ <div><h2 style="margin:0">Works</h2></div>
+ <div class="row" style="margin:0"><div class="tabs" id="tabs"></div>
+ <button class="btn p" id="addBtn" hidden>+ Add work</button><button class="btn" id="editBtn" hidden>Edit profile</button></div>
+</div>
+<div class="grid" id="grid"></div>
+
+<h2 id="skillsH">Skills</h2>
+<div class="sk" id="skills"></div>
+<div id="extra"></div>
+<footer id="foot"></footer>
+</div>
+
+<dialog id="viewer"><div class="dh"><h3 id="vTitle"></h3><button class="btn" id="vClose">Close</button></div>
+ <div class="db"><div id="view"></div><p id="vDesc" class="about" style="margin-top:12px"></p></div></dialog>
+
+<dialog id="addDlg"><div class="dh"><h3>Add a work</h3><button class="btn" data-close>Close</button></div>
+ <div class="db">
+  <label>Title</label><input id="aTitle" placeholder="e.g. Brake caliper assembly">
+  <label>Software</label><select id="aSoft"><option>CATIA V5</option><option>SolidWorks</option><option>AutoCAD</option><option>Projects</option></select>
+  <label>Workbench / type</label><select id="aWb"><option>Part Design</option><option>Assembly Design</option><option>Generative Shape Design</option><option>Sheet Metal Design</option><option>Drafting</option><option>Sketcher / 2D drawing</option><option>Knowledge-based design</option><option>Other</option></select>
+  <label>Description</label><textarea id="aDesc" placeholder="What it is and what you did"></textarea>
+  <label>File</label><input type="file" id="aFile" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf,.stl,.obj,.glb,.gltf,.step,.stp,.dxf,.dwg,.catpart,.catproduct,.sldprt,.sldasm,.igs,.iges">
+  <div class="hint">2D: PNG, JPG, SVG or PDF show directly. 3D: STL, OBJ or GLB open in a rotating viewer. CATIA, SolidWorks, STEP and DWG files are stored, but export to PDF or STL for viewing. Large images are compressed automatically, and 3D files up to about 60 MB are compressed before upload.</div>
+  <div class="err" id="aErr"></div>
+  <div class="row" style="margin-top:16px"><button class="btn p" id="aSave">Upload and save</button></div>
+ </div></dialog>
+
+<dialog id="editDlg"><div class="dh"><h3>Edit profile</h3><button class="btn" data-close>Close</button></div>
+ <div class="db">
+  <label>Name</label><input id="eName"><label>Title</label><input id="eTitle">
+  <label>About</label><textarea id="eAbout"></textarea>
+  <label>Email</label><input id="eEmail"><label>Mobile</label><input id="ePhone"><label>Location</label><input id="eLoc">
+  <label>Skills (one group per line, as “Group: item, item”)</label><textarea id="eSk" style="min-height:150px"></textarea>
+  <label>Featured project (Title | description)</label><textarea id="eFeat"></textarea>
+  <label>Experience (one per line: Role | details)</label><textarea id="eExp"></textarea>
+  <label>Education (one per line: Qualification | details)</label><textarea id="eEdu"></textarea>
+  <label>Resume (PDF)</label><input type="file" id="eRes" accept=".pdf">
+  <div class="err" id="eErr"></div>
+  <div class="row" style="margin-top:16px"><button class="btn p" id="eSave">Save</button></div>
+ </div></dialog>
+
+<script src="libs/three.min.js"></script>
+<script src="libs/OrbitControls.js"></script>
+<script src="libs/STLLoader.js"></script>
+<script src="libs/OBJLoader.js"></script>
+<script src="libs/GLTFLoader.js"></script>
+<script>
+const DEF={name:'Bhanuprasad S',title:'Mechanical Design Engineer · CAD',
+about:'Mechanical engineering graduate (BE, 2024) skilled in CATIA V5, SolidWorks and AutoCAD, with a strong foundation in engineering drawing, GD&T (ASME) and parametric 3D modelling.',
+email:'bhanubhanuprasad9493@gmail.com',phone:'7760389493',loc:'Bangalore',
+featured:`Design and Fabrication of Multipurpose Abrasive Jet Machine | Prototype of a low-cost, multipurpose abrasive jet machine that cuts intricate shapes with a good finish and no secondary finishing, aimed at small-scale industries.`,
+exp:`Intern, HAL LCA Tejas Division, Bangalore | 07/08/2023 – 07/09/2023. Sealant application time schedules and cure time.
+Planning Executive, Deccan Hydraulics |`,
+edu:`BE Mechanical Engineering | Malnad College of Engineering, Hassan · Oct 2024 · CGPA 5.9
+PUC | Sahyadri PU College, Kolar · July 2020 · 84%
+SSLC | Morarji Desai Residential School, Ghattavenkataramana · May 2018 · 85%`,
+skills:'CAD Software: CATIA V5, SolidWorks, AutoCAD\nCATIA V5 Workbenches: Sketcher, Part Design, Assembly Design, Drafting, Sheet Metal Design, Generative Shape Design\nDesign & Drafting: 2D drawings, 3D models and assemblies, orthographic and isometric projections, GD&T (ASME), manufacturing drawings\nAdvanced CATIA: Formulas, parameters, design tables, catalogues, publications, external references, PowerCopy, NFF data management\nCore Subjects: Thermodynamics, Heat Transfer, Material Science, Vehicle Dynamics'};
+const SNAP={"profile":{"name":"Bhanuprasad S","title":"Mechanical Design Engineer · CAD","about":"Mechanical engineering graduate (BE, 2024) skilled in CATIA V5, SolidWorks and AutoCAD, with a strong foundation in engineering drawing, GD&T (ASME) and parametric 3D modelling.","email":"bhanubhanuprasad9493@gmail.com","phone":"7760389493","loc":"Bangalore","resume":"","featured":"Design and Fabrication of Multipurpose Abrasive Jet Machine | Prototype of a low-cost, multipurpose abrasive jet machine that cuts intricate shapes with a good finish and no secondary finishing, aimed at small-scale industries.","exp":"Intern, HAL LCA Tejas Division, Bangalore | 07/08/2023 – 07/09/2023. Sealant application time schedules and cure time.\nPlanning Executive, Deccan Hydraulics |","edu":"BE Mechanical Engineering | Malnad College of Engineering, Hassan · Oct 2024 · CGPA 5.9\nPUC | Sahyadri PU College, Kolar · July 2020 · 84%\nSSLC | Morarji Desai Residential School, Ghattavenkataramana · May 2018 · 85%","skills":"CAD Software: CATIA V5, SolidWorks, AutoCAD\nCATIA V5 Workbenches: Sketcher, Part Design, Assembly Design, Drafting, Sheet Metal Design, Generative Shape Design\nDesign & Drafting: 2D drawings, 3D models and assemblies, orthographic and isometric projections, GD&T (ASME), manufacturing drawings\nAdvanced CATIA: Formulas, parameters, design tables, catalogues, publications, external references, PowerCopy, NFF data management\nCore Subjects: Thermodynamics, Heat Transfer, Material Science, Vehicle Dynamics"},"works":[]};
+let P={...DEF,...(SNAP.profile||{})},W=SNAP.works.map(x=>({...x,url:x.url||('/_blob/'+x.asset)})),filter='All',db=null,assets=null,canEdit=false,stop3d=null;
+const $=id=>document.getElementById(id);
+const SOFT=['CATIA V5','SolidWorks','AutoCAD','Projects'];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderProfile(){
+ $('pName').textContent=P.name;$('pTitle').textContent=P.title;$('pAbout').textContent=P.about;
+ document.title=P.name+' – Design Portfolio';
+ $('pContact').innerHTML=
+  '<a href="mailto:'+esc(P.email)+'"><b>Email</b>'+esc(P.email)+'</a>'+
+  '<a href="tel:'+esc(P.phone)+'"><b>Mobile</b>'+esc(P.phone)+'</a>'+
+  '<span><b>Location</b>'+esc(P.loc)+'</span>'+(P.resume?'<button class="btn p" id="resBtn" style="margin-top:6px">⬇ Download resume (PDF)</button>':(canEdit?'<button class="btn p" id="resUp" style="margin-top:6px">Upload resume (PDF)</button>':''));
+ $('skills').innerHTML=P.skills.split('\n').filter(l=>l.trim()).map(l=>{
+  const i=l.indexOf(':');const g=i>0?l.slice(0,i):'';const t=i>0?l.slice(i+1):l;
+  return '<div><b>'+esc(g)+'</b><p class="ch">'+t.split(',').map(x=>'<i>'+esc(x.trim())+'</i>').join('')+'</p></div>';}).join('');
+ const sec=(h,t)=>t&&t.trim()?'<h2>'+h+'</h2><div class="sk">'+t.split('\n').filter(l=>l.trim()).map(l=>{const i=l.indexOf('|');return '<div><b>'+esc(i>0?l.slice(0,i).trim():l)+'</b><span>'+esc(i>0?l.slice(i+1).trim():'')+'</span></div>';}).join('')+'</div>':'';
+ $('extra').innerHTML=sec('Featured project',P.featured)+sec('Experience',P.exp)+sec('Education',P.edu);
+ $('foot').innerHTML='<div class="tb"><div><span>Drawn by</span><b>'+esc(P.name)+'</b></div><div><span>Title</span><b>'+esc(P.title)+'</b></div><div><span>Location</span><b>'+esc(P.loc)+'</b></div><div><span>Sheet</span><b>1 / 1</b></div></div>';
+}
+function renderTabs(){
+ $('tabs').innerHTML=['All',...SOFT].map(t=>'<button class="tab'+(t===filter?' on':'')+'" data-f="'+t+'">'+t+'</button>').join('');
+}
+function renderWorks(){
+ const list=W.filter(w=>filter==='All'||w.soft===filter);
+ $('pStats').innerHTML=!W.length?'':[[W.length,'Works'],[W.filter(is3d).length,'3D models'],[W.filter(w=>!is3d(w)).length,'2D drawings'],[new Set(W.map(w=>w.wb).filter(Boolean)).size,'Workbenches']].map(([n,l])=>'<div><b>'+n+'</b><span>'+l+'</span></div>').join('');
+ if(!list.length){$('grid').innerHTML='<div class="empty" style="grid-column:1/-1">'+(canEdit?'No works here yet. Use “Add work” to upload your first CATIA V5, SolidWorks or AutoCAD file.':'No works added here yet.')+'</div>';return;}
+ $('grid').innerHTML=list.map(w=>{
+  const th=w.kind==='img'?'<img alt="" src="'+esc(w.url)+'">':'<span>'+(w.kind==='pdf'?'PDF':(w.ext||'FILE').toUpperCase())+'</span>';
+  return '<div class="card"><div class="thumb" data-v="'+w.id+'">'+th+'</div><div class="cb"><div class="tags"><span class="tag">'+esc(w.soft)+'</span><span class="tag">'+(is3d(w)?'3D':'2D')+'</span>'+(w.wb&&w.wb!=='Other'?'<span class="tag">'+esc(w.wb)+'</span>':'')+'</div><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p>'+
+  '<div class="row"><button class="btn" data-v="'+w.id+'">View</button>'+(canEdit?'<button class="btn d" data-del="'+w.id+'">Delete</button>':'')+'</div></div></div>';}).join('');
+}
+const is3d=w=>['stl','obj','glb','gltf'].includes(w.ext);
+function toast(m){let t=document.getElementById('toast');if(!t){t=document.createElement('div');t.id='toast';t.style.cssText='position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;z-index:99;max-width:90vw';document.body.appendChild(t);}t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>{t.hidden=true;},4000);}
+
+/* viewer */
+function closeView(){if(stop3d){stop3d();stop3d=null;}$('view').innerHTML='';}
+async function openWork(id){
+ const w=W.find(x=>x.id===id);if(!w)return;
+ $('vTitle').textContent=w.title+' · '+w.soft;$('vDesc').textContent=w.desc||'';
+ const v=$('view');v.innerHTML='<div class="note">Loading…</div>';$('viewer').showModal();
+ try{
+  if(w.kind==='img')v.innerHTML='<img alt="'+esc(w.title)+'" src="'+esc(w.url)+'">';
+  else if(w.kind==='pdf')v.innerHTML='<iframe title="'+esc(w.title)+'" src="'+esc(w.url)+'"></iframe>';
+  else if(is3d(w))await show3d(w);
+  else v.innerHTML='<div class="note">This file type ('+esc(w.ext||'unknown')+') is stored but cannot be previewed in the browser.<br>Export it from '+esc(w.soft)+' as STL, OBJ or GLB for 3D, or as PDF or PNG for 2D, then add it again.</div>';
+ }catch(e){v.innerHTML='<div class="note">Could not load this file.</div>';}
+}
+async function show3d(w){
+ let u;
+ if(w.raw){u=new Uint8Array(await (await fetch(w.url)).arrayBuffer());}
+ else{const t=await (await fetch(w.url)).text();const bin=atob(t.trim());u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);}
+ if(w.gz){u=new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());}
+ let obj;
+ if(w.ext==='stl'){const g=new THREE.STLLoader().parse(u.buffer);g.computeVertexNormals();obj=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x2f8f5b,metalness:.3,roughness:.5}));}
+ else if(w.ext==='obj'){obj=new THREE.OBJLoader().parse(new TextDecoder().decode(u));obj.traverse(m=>{if(m.isMesh)m.material=new THREE.MeshStandardMaterial({color:0x2f8f5b,metalness:.3,roughness:.5});});}
+ else obj=await new Promise((ok,no)=>new THREE.GLTFLoader().parse(u.buffer,'',g=>ok(g.scene),no));
+ const v=$('view');v.innerHTML='';
+ const sc=new THREE.Scene();
+ const box=new THREE.Box3().setFromObject(obj),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3()),r=Math.max(s.x,s.y,s.z)||1;
+ obj.position.sub(c);sc.add(obj);
+ sc.add(new THREE.HemisphereLight(0xffffff,0x8a97aa,1.15));sc.add(new THREE.AmbientLight(0xffffff,.35));
+ const dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(r,r*1.5,r);sc.add(dl);const dl2=new THREE.DirectionalLight(0xffffff,.5);dl2.position.set(-r,r*.5,-r);sc.add(dl2);
+ const cam=new THREE.PerspectiveCamera(45,1,r/100,r*100);cam.position.set(r*1.4,r*1.1,r*1.6);
+ const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});v.appendChild(ren.domElement);const hint=document.createElement('div');hint.textContent='Drag to rotate · scroll to zoom';hint.style.cssText='position:absolute;left:12px;bottom:10px;font-size:12px;color:#5d6675;background:rgba(255,255,255,.88);padding:4px 9px;border-radius:6px';v.appendChild(hint);
+ const bar=document.createElement('div');bar.style.cssText='position:absolute;right:10px;top:10px;display:flex;gap:6px';
+ [['Auto-rotate',()=>{ctl.autoRotate=!ctl.autoRotate;}],['Wireframe',()=>obj.traverse(m=>{if(m.isMesh&&m.material&&!Array.isArray(m.material))m.material.wireframe=!m.material.wireframe;})],['Reset view',()=>ctl.reset()]].forEach(([t,f])=>{const b=document.createElement('button');b.textContent=t;b.className='btn';b.style.cssText='padding:4px 10px;font-size:12px';b.onclick=f;bar.appendChild(b);});
+ v.appendChild(bar);
+ const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;
+ const fit=()=>{const a=v.clientWidth,b=v.clientHeight;ren.setSize(a,b);cam.aspect=a/b;cam.updateProjectionMatrix();};
+ fit();addEventListener('resize',fit);let on=true;
+ (function loop(){if(!on)return;requestAnimationFrame(loop);ctl.update();ren.render(sc,cam);})();
+ stop3d=()=>{on=false;removeEventListener('resize',fit);ren.dispose();};
+}
+
+/* uploads */
+function b64(buf){let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);}
+async function saveWork(){
+ const err=$('aErr');err.textContent='';
+ const title=$('aTitle').value.trim(),f=$('aFile').files[0];
+ if(!title||!f){err.textContent='Add a title and choose a file.';return;}
+ if(f.size>(/^image\//.test(f.type)?40:60)*1024*1024){err.textContent='This file is too large. Images up to 40 MB and 3D files up to 60 MB are compressed automatically.';return;}
+ if(!assets||!db){err.textContent='Uploads need editor access to this page.';return;}
+ $('aSave').disabled=true;$('aSave').textContent='Uploading…';
+ try{
+  const ext=(f.name.split('.').pop()||'').toLowerCase();
+  let kind='bin',blob=f,opt;
+  if(/^image\//.test(f.type))kind='img';else if(f.type==='application/pdf')kind='pdf';
+  let gz=false;
+  if(kind==='img'&&f.type!=='image/svg+xml'&&f.size>2*1024*1024){try{const bm=await createImageBitmap(f);const k=Math.min(1,2400/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));}catch(_){blob=f;}}
+  if(kind==='pdf'&&f.size>19*1024*1024)throw {msg:'This PDF is over 20 MB. Re-export it at a smaller size, or use Reduce File Size in a PDF tool, then try again.'};
+  if(kind==='bin'){let buf=await f.arrayBuffer();try{if(window.CompressionStream){buf=await new Response(new Blob([buf]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();gz=true;}}catch(_){gz=false;buf=await f.arrayBuffer();}
+   const t=b64(buf);if(t.length>19*1024*1024)throw {msg:'Even after compression this file is too large. Export a lighter STL (binary format, lower resolution) and try again.'};blob=new Blob([t],{type:'text/plain'});}
+  const up=await assets.upload(blob,opt);
+  const id='w'+Date.now().toString(36);
+  await db.collection('works').doc(id).set({title,soft:$('aSoft').value,wb:$('aWb').value,desc:$('aDesc').value.trim(),kind,ext,gz,asset:up.id,name:f.name,at:Date.now()});
+  $('addDlg').close();$('aTitle').value='';$('aDesc').value='';$('aFile').value='';
+ }catch(e){err.textContent=e&&e.msg?e.msg:'Upload failed'+(e&&e.code?' ('+e.code+')':'')+'. Try a smaller file or another format.';}
+ $('aSave').disabled=false;$('aSave').textContent='Upload and save';
+}
+async function saveProfile(){
+ const d={name:$('eName').value.trim()||DEF.name,title:$('eTitle').value.trim(),about:$('eAbout').value.trim(),email:$('eEmail').value.trim(),phone:$('ePhone').value.trim(),loc:$('eLoc').value.trim(),skills:$('eSk').value,featured:$('eFeat').value,exp:$('eExp').value,edu:$('eEdu').value,resume:P.resume||''};
+ try{const rf=$('eRes').files[0];if(rf&&assets){d.resume=(await assets.upload(rf)).id;}await db.doc('site/profile').set(d);P=d;renderProfile();$('editDlg').close();}
+ catch(e){$('eErr').textContent='Could not save'+(e&&e.code?' ('+e.code+')':'')+'.';}
+}
+
+/* events */
+$('tabs').onclick=e=>{const f=e.target.dataset.f;if(f){filter=f;renderTabs();renderWorks();}};
+$('grid').onclick=async e=>{
+ const v=e.target.closest('[data-v]'),d=e.target.closest('[data-del]');
+ if(v)openWork(v.dataset.v);
+ if(d){
+  if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Click again to confirm';setTimeout(()=>{d.dataset.sure='';d.textContent='Delete';},4000);return;}
+  const w=W.find(x=>x.id===d.dataset.del);if(!w)return;
+  try{await db.collection('works').doc(w.id).delete();}catch(err){toast('Could not delete'+(err&&err.code?' ('+err.code+')':'')+'. Make sure you are signed in as the owner.');return;}
+  W=W.filter(x=>x.id!==w.id);renderWorks();toast('Deleted.');
+  try{if(assets&&assets.delete)await assets.delete(w.asset);}catch(_){}
+ }
+};
+$('vClose').onclick=()=>$('viewer').close();
+$('viewer').addEventListener('close',closeView);
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('addBtn').onclick=()=>$('addDlg').showModal();
+$('aSave').onclick=saveWork;$('eSave').onclick=saveProfile;
+$('pContact').onclick=async e=>{
+ if(e.target.id==='resBtn'){
+  const u=/\.pdf$/i.test(P.resume)?P.resume:'/_blob/'+P.resume;
+  try{const d=await claude.use('downloads');const b=await (await fetch(u)).blob();
+   if(d)await d.save({filename:P.name.replace(/\s+/g,'_')+'_Resume.pdf',data:b});else window.open(u,'_blank');}
+  catch(_){window.open(u,'_blank');}
+ }
+ if(e.target.id==='resUp'){
+  const i=document.createElement('input');i.type='file';i.accept='.pdf';
+  i.onchange=async()=>{const f=i.files[0];if(!f||!assets||!db)return;
+   try{const up=await assets.upload(f);const d={...P,resume:up.id};await db.doc('site/profile').set(d);P=d;renderProfile();}
+   catch(_){toast('Could not upload the resume.');}};
+  i.click();
+ }
+};
+$('editBtn').onclick=()=>{
+ $('eName').value=P.name;$('eTitle').value=P.title;$('eAbout').value=P.about;$('eEmail').value=P.email;$('ePhone').value=P.phone;$('eLoc').value=P.loc;$('eSk').value=P.skills;$('eFeat').value=P.featured||'';$('eExp').value=P.exp||'';$('eEdu').value=P.edu||'';
+ $('editDlg').showModal();
+};
+
+(function(){let dark=true;try{dark=localStorage.getItem('pf-theme')!=='light';}catch(_){}
+const st=$('dk'),bt=$('themeBtn');const ap=()=>{st.disabled=!dark;bt.textContent=dark?'☀ Light mode':'☾ Dark mode';};ap();
+bt.onclick=()=>{dark=!dark;try{localStorage.setItem('pf-theme',dark?'dark':'light');}catch(_){}ap();};})();
+document.querySelector('.nav').onclick=e=>{const s=e.target.dataset.s;if(s){const t=$(s);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}};
+renderProfile();renderTabs();renderWorks();
+
+/* capabilities light up later */
+(async()=>{
+ try{const u=await claude.use('user');canEdit=u?await u.isOwner():false;}catch(_){}
+ try{db=await claude.use('db');}catch(_){}
+ try{assets=await claude.use('assets');}catch(_){}
+ renderProfile();$('addBtn').hidden=!(canEdit&&db&&assets);$('editBtn').hidden=!(canEdit&&db);
+ if(!db){return;}
+ try{
+  db.doc('site/profile').onSnapshot(s=>{if(s.exists){P={...DEF,...s.data()};renderProfile();}});
+  db.collection('works').orderBy('at','desc').onSnapshot(s=>{
+   W=s.docs.map(d=>{const x=d.data();return {...x,id:d.id,url:'/_blob/'+x.asset};});renderWorks();});
+ }catch(_){}
+ renderWorks();
+})();
+</script>
+</body>
+</html>
