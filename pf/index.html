@@ -502,6 +502,8 @@ const st=$('dk'),bt=$('themeBtn');const ap=()=>{st.disabled=!dark;bt.textContent
 bt.onclick=()=>{dark=!dark;try{localStorage.setItem('pf-theme',dark?'dark':'light');}catch(_){}ap();};})();
 document.querySelector('.nav').onclick=e=>{const s=e.target.dataset.s;if(s){const t=$(s);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});}};
 renderProfile();renderTabs();renderWorks();
+fetch('works.json').then(r=>r.ok?r.json():[]).then(a=>{if(Array.isArray(a)&&a.length){W=a;renderWorks();}}).catch(()=>{});
+fetch('resume.pdf',{method:'HEAD'}).then(r=>{if(r.ok&&!P.resume){P.resume='resume.pdf';renderProfile();}}).catch(()=>{});
 
 /* capabilities light up later */
 (async()=>{

@@ -14,10 +14,17 @@ Then open http://localhost:8000 in your browser.
 ## Folder
 - index.html  – the whole page (design, profile, skills, viewer)
 - libs/       – three.js files used for the 3D viewer (works offline)
-- models/     – put your STL / OBJ / GLB files and PNG / JPG / PDF drawings here
-  (sample-bracket.stl is only a test file; delete it when you add your own)
+- models/     – your STL / OBJ / GLB files and PNG / JPG / PDF drawings
+- works.json  – the list of your works (created by the Export models button, see below)
+- resume.pdf  – optional; if present, a "Download resume" button appears
 
-## Add a work
+## Fastest way to fill in your works
+1. Open your live portfolio on claude.ai (signed in) and click **Export models (.zip)**.
+2. Unzip the downloaded file. Copy its `models` folder, `works.json` and `resume.pdf` into this project folder (next to index.html).
+3. Push to GitHub / redeploy. The site reads works.json automatically.
+
+## Add a work by hand (alternative)
+Add entries to works.json, or edit the `"works":[]` list in index.html. (Use either, not both.)
 Open index.html in a text editor and find the line starting `const SNAP=`. Inside it, `"works":[]` is the list.
 Add entries like this (separated by commas):
 
