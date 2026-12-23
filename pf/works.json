@@ -1,0 +1,68 @@
+[
+ {
+  "id": "wmwnuq1ll",
+  "title": "exhaust",
+  "soft": "CATIA V5",
+  "wb": "Part Design",
+  "desc": "",
+  "kind": "bin",
+  "ext": "stl",
+  "raw": true,
+  "url": "models/exhaust.stl"
+ },
+ {
+  "id": "wmwnuoa6y",
+  "title": "Butterfly valve assembly",
+  "soft": "CATIA V5",
+  "wb": "Assembly Design",
+  "desc": "",
+  "kind": "bin",
+  "ext": "stl",
+  "raw": true,
+  "url": "models/Butterfly_valve_assembly.stl"
+ },
+ {
+  "id": "wmwnukrgi",
+  "title": "Shock assembly",
+  "soft": "CATIA V5",
+  "wb": "Assembly Design",
+  "desc": "",
+  "kind": "bin",
+  "ext": "stl",
+  "raw": true,
+  "url": "models/Shock_assembly.stl"
+ },
+ {
+  "id": "wmwnu38gz",
+  "title": "caliper",
+  "soft": "CATIA V5",
+  "wb": "Part Design",
+  "desc": "",
+  "kind": "bin",
+  "ext": "stl",
+  "raw": true,
+  "url": "models/caliper.stl"
+ },
+ {
+  "id": "wmwhnoi9c",
+  "title": "Transition",
+  "soft": "CATIA V5",
+  "wb": "Generative Shape Design",
+  "desc": "",
+  "kind": "bin",
+  "ext": "stl",
+  "raw": true,
+  "url": "models/Transition.stl"
+ },
+ {
+  "id": "wmwhnkzua",
+  "title": "Spiral transition",
+  "soft": "CATIA V5",
+  "wb": "Generative Shape Design",
+  "desc": "Shape using the spiral transition",
+  "kind": "bin",
+  "ext": "stl",
+  "raw": true,
+  "url": "models/Spiral_transition.stl"
+ }
+]
